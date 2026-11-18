@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { ULoadingBlock } from '@uilo/kit-loading-block';
 import { ref } from 'vue';
 
-const open = ref(true);
+import { ULoadingBlock } from '@uilo/kit-loading-block';
+
+const open = ref(false);
 </script>
 
 <template>

@@ -21,7 +21,7 @@ pnpm add @uilo/kit-loading-block
 import { ULoadingBlock } from '@uilo/kit-loading-block';
 import { ref } from 'vue';
 
-const open = ref(true);
+const open = ref(false);
 </script>
 
 <template>
