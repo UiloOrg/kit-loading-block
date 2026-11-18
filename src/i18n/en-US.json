@@ -1,0 +1,10 @@
+{
+  "meta.title": "Loading block",
+  "meta.description": "Centered loading block that does not lock scrolling or auto-dismiss, pairing well with async actions.",
+  "props.open": "Whether the block is visible.",
+  "props.text": "Text.",
+  "props.spinnerSize": "Spinner size.",
+  "events.update:open": "Emitted when the open state changes.",
+  "events.closed": "Emitted when leaving finishes.",
+  "examples.BasicDemo": "Basic usage"
+}

@@ -1,0 +1,30 @@
+<script setup lang="ts">
+import { ULoadingBlock } from '@uilo/kit-loading-block';
+import { ref } from 'vue';
+
+const open = ref(true);
+</script>
+
+<template>
+  <div class="demo-loading">
+    <button type="button" @click="open = !open">切换加载块</button>
+    <ULoadingBlock v-model:open="open" text="处理中…" />
+  </div>
+</template>
+
+<style scoped>
+.demo-loading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-3);
+}
+
+.demo-loading button {
+  padding: var(--uilo-space-2) var(--uilo-space-3);
+  cursor: pointer;
+  background: var(--uilo-color-bg-subtle);
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-md);
+}
+</style>
