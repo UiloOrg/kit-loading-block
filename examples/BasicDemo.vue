@@ -8,8 +8,14 @@ const open = ref(false);
 
 <template>
   <div class="demo-loading">
-    <button type="button" @click="open = !open">切换加载块</button>
-    <ULoadingBlock v-model:open="open" text="处理中…" />
+    <section class="demo-item">
+      <h3 class="demo-item__title">基础加载块</h3>
+      <button type="button" @click="open = !open">切换加载块</button>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">lg 尺寸</h3>
+      <ULoadingBlock v-model:open="open" spinner-size="lg" text="处理中…" />
+    </section>
   </div>
 </template>
 
@@ -27,5 +33,20 @@ const open = ref(false);
   background: var(--uilo-color-bg-subtle);
   border: 1px solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
 }
 </style>

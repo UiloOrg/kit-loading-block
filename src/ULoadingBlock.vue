@@ -1,11 +1,16 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue';
+import { useZIndex } from '@uilo/kit-overlay';
+import { computed, ref, watch } from 'vue';
 
 import type { Props, Emits } from './loading.types';
 
 const props = withDefaults(defineProps<Props>(), { spinnerSize: 'md' });
 const emit = defineEmits<Emits>();
 const visible = ref(false);
+const zIndex = useZIndex(
+  'feedback',
+  computed(() => visible.value),
+);
 
 watch(
   () => props.open,
@@ -18,7 +23,14 @@ watch(
 </script>
 
 <template>
-  <div v-if="visible" class="u-loading-block" role="status" aria-live="polite" aria-busy="true">
+  <div
+    v-if="visible"
+    class="u-loading-block"
+    :style="zIndex === undefined ? undefined : { zIndex }"
+    role="status"
+    aria-live="polite"
+    aria-busy="true"
+  >
     <span
       class="u-loading-block__spinner"
       :class="`u-loading-block__spinner--${spinnerSize}`"
@@ -30,6 +42,10 @@ watch(
 
 <style scoped>
 .u-loading-block {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: var(--uilo-z-feedback, 4000);
   display: inline-flex;
   flex-direction: column;
   gap: var(--uilo-space-2);
@@ -42,6 +58,8 @@ watch(
   font-size: var(--uilo-font-size-12);
   background: rgb(0 0 0 / 72%);
   border-radius: var(--uilo-radius-md);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 .u-loading-block__spinner {
@@ -54,11 +72,15 @@ watch(
 }
 
 .u-loading-block__spinner--sm {
-  transform: scale(0.75);
+  width: 18px;
+  height: 18px;
+  border-width: 2px;
 }
 
 .u-loading-block__spinner--lg {
-  transform: scale(1.25);
+  width: 30px;
+  height: 30px;
+  border-width: 4px;
 }
 
 @keyframes u-loading-block-spin {

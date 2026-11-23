@@ -3,7 +3,106 @@ import { ULoadingBlock } from '@uilo/kit-loading-block';
 </script>
 
 <template>
-  <div class="demo-gallery">
-    <ULoadingBlock open text="处理中…" />
+  <div class="gallery-demo">
+    <div class="block">
+      <div class="block__lines"><i /><i /><i /></div>
+      <ULoadingBlock :open="true" text="加载中" />
+    </div>
   </div>
 </template>
+
+<style scoped>
+.gallery-demo {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--uilo-space-2);
+  width: 180px;
+  padding: var(--uilo-space-3);
+  border-radius: var(--uilo-radius-lg);
+  background: var(--uilo-color-bg-surface);
+  box-shadow: var(--uilo-shadow-sm);
+}
+
+.gallery-demo > * {
+  flex-shrink: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--uilo-space-2);
+}
+
+.block {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: calc(var(--uilo-space-10) + var(--uilo-space-8) + var(--uilo-space-1));
+  overflow: hidden;
+  border-radius: var(--uilo-radius-md);
+  background: var(--uilo-color-bg-subtle);
+}
+
+.block > * {
+  grid-area: 1 / 1;
+}
+
+.media {
+  width: 100%;
+}
+
+.bar {
+  padding: var(--uilo-space-1) var(--uilo-space-2);
+  border-radius: var(--uilo-radius-sm);
+  background: var(--uilo-color-bg-subtle);
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-12);
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  border-radius: var(--uilo-radius-sm);
+  background: var(--uilo-color-brand-100);
+  color: var(--uilo-color-brand-700);
+  font-size: var(--uilo-font-size-12);
+}
+
+.wide {
+  width: 100%;
+}
+
+.caption {
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-12);
+}
+
+.block__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uilo-space-1);
+  width: 100%;
+  padding: var(--uilo-space-2);
+}
+
+.block__lines i {
+  height: var(--uilo-space-1);
+  border-radius: var(--uilo-radius-full);
+  background: var(--uilo-color-border-subtle);
+}
+
+.block__lines i:last-child {
+  width: 60%;
+}
+
+.block :deep(.u-loading-block) {
+  position: static;
+  padding: var(--uilo-space-2) var(--uilo-space-4);
+  transform: none;
+}
+</style>
