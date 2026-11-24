@@ -1,6 +1,8 @@
 # ULoadingBlock Loading block
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-loading-block/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Centered loading block that does not lock scrolling or auto-dismiss, pairing well with async actions.
 
@@ -18,16 +20,23 @@ pnpm add @uilo/kit-loading-block
 
 ```vue
 <script setup lang="ts">
-import { ULoadingBlock } from '@uilo/kit-loading-block';
 import { ref } from 'vue';
+
+import { ULoadingBlock } from '@uilo/kit-loading-block';
 
 const open = ref(false);
 </script>
 
 <template>
   <div class="demo-loading">
-    <button type="button" @click="open = !open">Toggle block</button>
-    <ULoadingBlock v-model:open="open" text="Processing…" />
+    <section class="demo-item">
+      <h3 class="demo-item__title">Block</h3>
+      <button type="button" @click="open = !open">Toggle block</button>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">lg size</h3>
+      <ULoadingBlock v-model:open="open" spinner-size="lg" text="Processing…" />
+    </section>
   </div>
 </template>
 
@@ -46,6 +55,21 @@ const open = ref(false);
   border: 1px solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
 }
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
 </style>
 ```
 
@@ -57,11 +81,11 @@ const open = ref(false);
 
 ### Props
 
-| Prop           | Type      | Default | Description                   |
-| -------------- | --------- | ------- | ----------------------------- |
-| `open?`        | `boolean` | `—`     | Whether the block is visible. |
-| `text?`        | `string`  | `—`     | Text.                         |
-| `spinnerSize?` | `'sm'     | 'md'    | 'lg'`                         | `'md'` | Spinner size. |
+| Prop           | Type                   | Default | Description                   |
+| -------------- | ---------------------- | ------- | ----------------------------- |
+| `open?`        | `boolean`              | `—`     | Whether the block is visible. |
+| `text?`        | `string`               | `—`     | Text.                         |
+| `spinnerSize?` | `'sm' \| 'md' \| 'lg'` | `'md'`  | Spinner size.                 |
 
 ### Events
 

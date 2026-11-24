@@ -1,8 +1,10 @@
 # ULoadingBlock 加载块
 
-> 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+简体中文 | [English](https://github.com/UiloOrg/kit-loading-block/blob/main/README.en.md)
 
-居中加载块：不锁滚动、不自动消失，可配合异步动作使用。
+> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+
+页面居中加载块：固定居中、不锁滚动、不自动消失，可配合异步动作使用。
 
 - 分类：反馈
 - 起始版本：0.1.1
@@ -18,16 +20,23 @@ pnpm add @uilo/kit-loading-block
 
 ```vue
 <script setup lang="ts">
-import { ULoadingBlock } from '@uilo/kit-loading-block';
 import { ref } from 'vue';
+
+import { ULoadingBlock } from '@uilo/kit-loading-block';
 
 const open = ref(false);
 </script>
 
 <template>
   <div class="demo-loading">
-    <button type="button" @click="open = !open">切换加载块</button>
-    <ULoadingBlock v-model:open="open" text="处理中…" />
+    <section class="demo-item">
+      <h3 class="demo-item__title">基础加载块</h3>
+      <button type="button" @click="open = !open">切换加载块</button>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">lg 尺寸</h3>
+      <ULoadingBlock v-model:open="open" spinner-size="lg" text="处理中…" />
+    </section>
   </div>
 </template>
 
@@ -46,6 +55,21 @@ const open = ref(false);
   border: 1px solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
 }
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
 </style>
 ```
 
@@ -57,11 +81,11 @@ const open = ref(false);
 
 ### 属性
 
-| 属性           | 类型      | 默认值 | 说明       |
-| -------------- | --------- | ------ | ---------- |
-| `open?`        | `boolean` | `—`    | 是否显示。 |
-| `text?`        | `string`  | `—`    | 文案。     |
-| `spinnerSize?` | `'sm'     | 'md'   | 'lg'`      | `'md'` | 指示尺寸。 |
+| 属性           | 类型                   | 默认值 | 说明       |
+| -------------- | ---------------------- | ------ | ---------- |
+| `open?`        | `boolean`              | `—`    | 是否显示。 |
+| `text?`        | `string`               | `—`    | 文案。     |
+| `spinnerSize?` | `'sm' \| 'md' \| 'lg'` | `'md'` | 指示尺寸。 |
 
 ### 事件
 
