@@ -2,7 +2,7 @@ import { createImperative, type ImperativeHandle } from '@uilo/kit-overlay';
 
 import ULoadingBlock from './ULoadingBlock.vue';
 
-import type { Props } from './loading.types';
+import type { Props } from './ULoadingBlock.vue';
 
 /** 命令式打开居中加载块；返回句柄，单例由调用方持有。 */
 export const showLoadingBlock = (props: Props = {}): ImperativeHandle<Props> => {

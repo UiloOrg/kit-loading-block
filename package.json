@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-loading-block",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "居中加载块：不锁滚动、不自动消失，可配合异步动作使用",
   "type": "module",
   "main": "./dist/index.js",
@@ -81,5 +81,9 @@
     "@uilo/kit-overlay": "^0.1.1",
     "@uilo/kit-tokens": "^0.1.1",
     "@uilo/kit-style": "^0.1.0"
+  },
+  "uilo": {
+    "name": "ULoadingBlock",
+    "since": "0.1.1"
   }
 }
