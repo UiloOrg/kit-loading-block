@@ -1,22 +1,22 @@
-# ULoadingBlock 加载块
+# ULoadingBlock Loading block
 
-简体中文 | [English](https://github.com/UiloOrg/kit-loading-block/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-loading-block/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-页面居中加载块：固定居中、不锁滚动、不自动消失，可配合异步动作使用。
+Centered loading block that does not lock scrolling or auto-dismiss, pairing well with async actions.
 
-- 分类：反馈
-- 起始版本：0.1.1
-- 仓库：[UiloOrg/kit-loading-block](https://github.com/UiloOrg/kit-loading-block)
+- Category：Feedback
+- Since：0.1.1
+- Repository：[UiloOrg/kit-loading-block](https://github.com/UiloOrg/kit-loading-block)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-loading-block
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -30,12 +30,12 @@ const open = ref(false);
 <template>
   <div class="demo-loading">
     <section class="demo-item">
-      <h3 class="demo-item__title">基础加载块</h3>
-      <button type="button" @click="open = !open">切换加载块</button>
+      <h3 class="demo-item__title">Block</h3>
+      <button type="button" @click="open = !open">Toggle block</button>
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">lg 尺寸</h3>
-      <ULoadingBlock v-model:open="open" spinner-size="lg" text="处理中…" />
+      <h3 class="demo-item__title">lg size</h3>
+      <ULoadingBlock v-model:open="open" spinner-size="lg" text="Processing…" />
     </section>
   </div>
 </template>
@@ -73,23 +73,23 @@ const open = ref(false);
 </style>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
+- `BasicDemo.en-US.vue`: Basic usage
 
 ## API
 
-### 属性
+### Props
 
-| 属性           | 类型                   | 默认值 | 说明       |
-| -------------- | ---------------------- | ------ | ---------- |
-| `open?`        | `boolean`              | `—`    | 是否显示。 |
-| `text?`        | `string`               | `—`    | 文案。     |
-| `spinnerSize?` | `'sm' \| 'md' \| 'lg'` | `'md'` | 指示尺寸。 |
+| Prop           | Type                   | Default | Description                   |
+| -------------- | ---------------------- | ------- | ----------------------------- |
+| `open?`        | `boolean`              | `—`     | Whether the block is visible. |
+| `text?`        | `string`               | `—`     | Text.                         |
+| `spinnerSize?` | `'sm' \| 'md' \| 'lg'` | `'md'`  | Spinner size.                 |
 
-### 事件
+### Events
 
-| 事件          | 参数              | 说明           |
-| ------------- | ----------------- | -------------- |
-| `update:open` | `[open: boolean]` | 打开状态变化。 |
-| `closed`      | `[]`              | 离场完成。     |
+| Event         | Payload           | Description                          |
+| ------------- | ----------------- | ------------------------------------ |
+| `update:open` | `[open: boolean]` | Emitted when the open state changes. |
+| `closed`      | `[]`              | Emitted when leaving finishes.       |
