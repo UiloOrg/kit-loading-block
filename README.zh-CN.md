@@ -9,6 +9,7 @@
 - 分类：反馈
 - 起始版本：0.1.1
 - 仓库：[UiloOrg/kit-loading-block](https://github.com/UiloOrg/kit-loading-block)
+- 文档：[uilo.dev/zh-CN/components/loading-block](https://uilo.dev/zh-CN/components/loading-block)
 
 ## 安装
 
@@ -17,6 +18,12 @@ pnpm add @uilo/kit-loading-block
 ```
 
 ## 使用
+
+```ts
+import { ULoadingBlock } from '@uilo/kit-loading-block';
+```
+
+## 示例
 
 ```vue
 <script setup lang="ts">
@@ -72,10 +79,6 @@ const open = ref(false);
 }
 </style>
 ```
-
-## 示例
-
-- `BasicDemo.vue`：基础用法
 
 ## API
 

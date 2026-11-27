@@ -9,6 +9,7 @@ Centered loading block that does not lock scrolling or auto-dismiss, pairing wel
 - Category：Feedback
 - Since：0.1.1
 - Repository：[UiloOrg/kit-loading-block](https://github.com/UiloOrg/kit-loading-block)
+- Documentation：[uilo.dev/components/loading-block](https://uilo.dev/components/loading-block)
 
 ## Install
 
@@ -17,6 +18,12 @@ pnpm add @uilo/kit-loading-block
 ```
 
 ## Usage
+
+```ts
+import { ULoadingBlock } from '@uilo/kit-loading-block';
+```
+
+## Examples
 
 ```vue
 <script setup lang="ts">
@@ -72,10 +79,6 @@ const open = ref(false);
 }
 </style>
 ```
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage
 
 ## API
 
