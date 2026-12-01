@@ -65,7 +65,10 @@ export interface Emits {
 
 <script setup lang="ts">
 import { useZIndex } from '@uilo/kit-overlay';
+import { USpinner } from '@uilo/kit-spinner';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
+
+import '@uilo/kit-spinner/style.css';
 
 const props = withDefaults(defineProps<Props>(), {
   spinnerSize: 'md',
@@ -123,6 +126,8 @@ const zIndex = useZIndex(
   'feedback',
   computed(() => visible.value),
 );
+const SPINNER_PIXELS = { sm: 18, md: 24, lg: 30 } as const;
+const spinnerPixels = computed(() => SPINNER_PIXELS[props.spinnerSize]);
 const blockStyle = computed<Record<string, string | number> | undefined>(() => {
   const style: Record<string, string | number> = {};
   if (props.background) style.background = props.background;
@@ -146,13 +151,12 @@ onBeforeUnmount(clearTimers);
   >
     <span
       class="u-loading-block__spinner"
-      :class="[
-        `u-loading-block__spinner--${spinnerSize}`,
-        { 'has-custom-spinner': $slots.spinner },
-      ]"
+      :class="{ 'has-custom-spinner': $slots.spinner }"
       aria-hidden="true"
     >
-      <slot name="spinner" />
+      <slot name="spinner">
+        <USpinner :size="spinnerPixels" color="var(--uilo-color-text-inverse)" />
+      </slot>
     </span>
     <span v-if="text" class="u-loading-block__text">{{ text }}</span>
   </div>
@@ -180,48 +184,19 @@ onBeforeUnmount(clearTimers);
   pointer-events: none;
 }
 
-.u-loading-block__spinner {
-  width: 24px;
-  height: 24px;
-  border: 3px solid rgb(255 255 255 / 30%);
-  border-top-color: var(--uilo-color-text-inverse);
-  border-radius: var(--uilo-radius-full);
-  animation: u-loading-block-spin 0.8s linear infinite;
-}
-
 .u-loading-block.is-inline {
   position: absolute;
   z-index: 1;
 }
 
-.u-loading-block__spinner.has-custom-spinner {
-  width: auto;
-  height: auto;
-  border: 0;
-  animation: none;
+.u-loading-block__spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.u-loading-block__spinner--sm {
-  width: 18px;
-  height: 18px;
-  border-width: 2px;
-}
-
-.u-loading-block__spinner--lg {
-  width: 30px;
-  height: 30px;
-  border-width: 4px;
-}
-
-@keyframes u-loading-block-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .u-loading-block__spinner {
-    animation: none;
-  }
+.u-loading-block__spinner :deep(.u-spinner) {
+  border-color: rgb(255 255 255 / 30%);
+  border-top-color: var(--uilo-color-text-inverse);
 }
 </style>

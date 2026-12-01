@@ -151,3 +151,17 @@ const customOpen = ref(false);
 | Slot      | Payload | Description               |
 | --------- | ------- | ------------------------- |
 | `spinner` | —       | Custom loading indicator. |
+
+### Functions
+
+#### `showLoadingBlock`
+
+```ts
+showLoadingBlock(props?: Props): ImperativeHandle<Props>
+```
+
+| Parameter | Type    | Default | Description |
+| --------- | ------- | ------- | ----------- |
+| `props?`  | `Props` | `{}`    | —           |
+
+**Returns**：`ImperativeHandle<Props>`

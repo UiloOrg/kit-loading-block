@@ -151,3 +151,19 @@ const customOpen = ref(false);
 | 插槽      | 参数 | 说明             |
 | --------- | ---- | ---------------- |
 | `spinner` | —    | 自定义加载指示。 |
+
+### 函数
+
+#### `showLoadingBlock`
+
+```ts
+showLoadingBlock(props?: Props): ImperativeHandle<Props>
+```
+
+命令式打开居中加载块；返回句柄，单例由调用方持有。
+
+| 参数     | 类型    | 默认值 | 说明 |
+| -------- | ------- | ------ | ---- |
+| `props?` | `Props` | `{}`   | —    |
+
+**返回值**：`ImperativeHandle<Props>`

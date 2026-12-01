@@ -22,7 +22,18 @@ describe('ULoadingBlock', () => {
       attachTo: document.body,
     });
     expect(document.querySelector('.u-loading-block')?.textContent).toContain('处理中');
+    expect(document.querySelector('.u-loading-block .u-spinner')).not.toBeNull();
     expect(document.body.style.overflow).not.toBe('hidden');
+  });
+
+  it('spinnerSize 映射到 USpinner 像素尺寸', () => {
+    wrapper = mount(ULoadingBlock, {
+      props: { open: true, spinnerSize: 'lg' },
+      attachTo: document.body,
+    });
+    const spinner = document.querySelector('.u-spinner') as HTMLElement;
+    expect(spinner.style.width).toBe('30px');
+    expect(spinner.style.height).toBe('30px');
   });
 
   it('支持延迟显示与最短展示时长', async () => {
@@ -60,6 +71,7 @@ describe('ULoadingBlock', () => {
       attachTo: document.body,
     });
     expect(document.querySelector('.custom-spinner')).not.toBeNull();
+    expect(document.querySelector('.u-spinner')).toBeNull();
     expect(document.querySelector('.u-loading-block__spinner')?.classList).toContain(
       'has-custom-spinner',
     );

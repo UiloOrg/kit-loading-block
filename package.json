@@ -78,8 +78,9 @@
   },
   "dependencies": {
     "@uilo/kit-overlay": "^0.1.1",
-    "@uilo/kit-tokens": "^0.1.1",
-    "@uilo/kit-style": "^0.1.0"
+    "@uilo/kit-spinner": "^0.2.0",
+    "@uilo/kit-style": "^0.1.0",
+    "@uilo/kit-tokens": "^0.1.1"
   },
   "uilo": {
     "name": "ULoadingBlock",
