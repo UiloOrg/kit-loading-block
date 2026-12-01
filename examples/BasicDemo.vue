@@ -4,6 +4,8 @@ import { ref } from 'vue';
 import { ULoadingBlock } from '@uilo/kit-loading-block';
 
 const open = ref(false);
+const inlineOpen = ref(false);
+const customOpen = ref(false);
 </script>
 
 <template>
@@ -13,8 +15,31 @@ const open = ref(false);
       <button type="button" @click="open = !open">切换加载块</button>
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">lg 尺寸</h3>
-      <ULoadingBlock v-model:open="open" spinner-size="lg" text="处理中…" />
+      <h3 class="demo-item__title">lg 尺寸与延迟</h3>
+      <ULoadingBlock
+        v-model:open="open"
+        spinner-size="lg"
+        text="处理中…"
+        :delay="120"
+        :min-duration="300"
+      />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">内联加载块</h3>
+      <button type="button" @click="inlineOpen = !inlineOpen">切换内联加载块</button>
+      <div class="demo-inline">
+        <p class="demo-inline__content">局部内容区域</p>
+        <ULoadingBlock v-model:open="inlineOpen" inline text="处理中…" />
+      </div>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">自定义指示</h3>
+      <button type="button" @click="customOpen = !customOpen">切换自定义加载</button>
+      <ULoadingBlock v-model:open="customOpen" label="自定义加载">
+        <template #spinner>
+          <span class="demo-spinner" aria-hidden="true">…</span>
+        </template>
+      </ULoadingBlock>
     </section>
   </div>
 </template>
@@ -48,5 +73,24 @@ const open = ref(false);
   color: var(--uilo-color-text-secondary);
   font-size: var(--uilo-font-size-13);
   font-weight: var(--uilo-font-weight-medium);
+}
+
+.demo-inline {
+  position: relative;
+  width: 100%;
+  min-height: 120px;
+  padding: var(--uilo-space-3);
+  background: var(--uilo-color-bg-subtle);
+  border-radius: var(--uilo-radius-md);
+}
+
+.demo-inline__content {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+}
+
+.demo-spinner {
+  color: var(--uilo-color-text-inverse);
+  font-size: var(--uilo-font-size-16);
 }
 </style>

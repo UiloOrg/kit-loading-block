@@ -4,7 +4,13 @@
   "props.open": "Whether the block is visible.",
   "props.text": "Text.",
   "props.spinnerSize": "Spinner size.",
+  "props.delay": "Delay in milliseconds to avoid flicker.",
+  "props.minDuration": "Minimum visible duration in milliseconds.",
+  "props.background": "Block background.",
+  "props.inline": "Render inline, absolutely filling the nearest positioned ancestor.",
+  "props.label": "Accessible name when no text is provided.",
   "events.update:open": "Emitted when the open state changes.",
   "events.closed": "Emitted when leaving finishes.",
+  "slots.spinner": "Custom loading indicator.",
   "examples.BasicDemo": "Basic usage"
 }

@@ -20,5 +20,18 @@ test('loading-block：按钮切换加载块', async ({ page }, testInfo) => {
   await captureStep(page, testInfo, '01-block');
   await page.getByRole('button', { name: '切换加载块' }).click();
   await expect(page.locator('.u-loading-block')).toBeHidden();
+
+  await page.getByRole('button', { name: '切换内联加载块' }).click();
+  const inline = page.locator('.u-loading-block.is-inline');
+  await expect(inline).toBeVisible();
+  await expect(inline).toHaveCSS('position', 'absolute');
+  await expect(page.locator('.demo-inline')).toContainText('局部内容区域');
+  await captureStep(page, testInfo, '02-inline');
+
+  await page.getByRole('button', { name: '切换自定义加载' }).click();
+  const custom = page.locator('.u-loading-block[aria-label="自定义加载"]');
+  await expect(custom).toBeVisible();
+  await expect(custom.locator('.demo-spinner')).toBeVisible();
+  await expect(custom.locator('.has-custom-spinner')).toHaveCount(1);
   expect(errors).toEqual([]);
 });

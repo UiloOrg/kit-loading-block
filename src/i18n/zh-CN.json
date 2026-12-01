@@ -1,4 +1,16 @@
 {
   "meta.title": "加载块",
-  "meta.description": "页面居中加载块：固定居中、不锁滚动、不自动消失，可配合异步动作使用。"
+  "meta.description": "页面居中加载块：固定居中、不锁滚动、不自动消失，可配合异步动作使用。",
+  "props.open": "是否显示。",
+  "props.text": "文案。",
+  "props.spinnerSize": "指示尺寸。",
+  "props.delay": "延迟显示的毫秒数，避免闪烁。",
+  "props.minDuration": "最短展示毫秒数，避免闪断。",
+  "props.background": "加载块背景色。",
+  "props.inline": "是否内联渲染，使用绝对定位铺满最近的定位父级。",
+  "props.label": "无文案时的可访问名称。",
+  "events.update:open": "打开状态变化。",
+  "events.closed": "离场完成。",
+  "slots.spinner": "自定义加载指示。",
+  "examples.BasicDemo": "基础用法"
 }
