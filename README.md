@@ -135,7 +135,7 @@ const customOpen = ref(false);
 | `spinnerSize?` | `'sm' \| 'md' \| 'lg'` | `'md'`      | Spinner size.                                                      |
 | `delay?`       | `number`               | `0`         | Delay in milliseconds to avoid flicker.                            |
 | `minDuration?` | `number`               | `0`         | Minimum visible duration in milliseconds.                          |
-| `background?`  | `string`               | `—`         | Block background.                                                  |
+| `background?`  | `string`               | `''`        | Block background.                                                  |
 | `inline?`      | `boolean`              | `false`     | Render inline, absolutely filling the nearest positioned ancestor. |
 | `label?`       | `string`               | `'Loading'` | Accessible name when no text is provided.                          |
 

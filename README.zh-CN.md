@@ -135,7 +135,7 @@ const customOpen = ref(false);
 | `spinnerSize?` | `'sm' \| 'md' \| 'lg'` | `'md'`      | 指示尺寸。                                     |
 | `delay?`       | `number`               | `0`         | 延迟显示的毫秒数，避免闪烁。                   |
 | `minDuration?` | `number`               | `0`         | 最短展示毫秒数，避免闪断。                     |
-| `background?`  | `string`               | `—`         | 加载块背景色。                                 |
+| `background?`  | `string`               | `''`        | 加载块背景色。                                 |
 | `inline?`      | `boolean`              | `false`     | 是否内联渲染，使用绝对定位铺满最近的定位父级。 |
 | `label?`       | `string`               | `'Loading'` | 无文案时的可访问名称。                         |
 

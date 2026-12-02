@@ -64,13 +64,14 @@ export interface Emits {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps } from '@uilo/kit-config';
 import { useZIndex } from '@uilo/kit-overlay';
 import { USpinner } from '@uilo/kit-spinner';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 
 import '@uilo/kit-spinner/style.css';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   spinnerSize: 'md',
   delay: 0,
   minDuration: 0,
@@ -79,6 +80,7 @@ const props = withDefaults(defineProps<Props>(), {
   label: 'Loading',
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('ULoadingBlock', rawProps);
 defineSlots<Slots>();
 const visible = ref(false);
 let showTimer: ReturnType<typeof setTimeout> | null = null;
