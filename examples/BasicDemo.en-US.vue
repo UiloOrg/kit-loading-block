@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
 import { ref } from 'vue';
 
 import { ULoadingBlock } from '@uilo/kit-loading-block';
@@ -12,7 +13,7 @@ const customOpen = ref(false);
   <div class="demo-loading">
     <section class="demo-item">
       <h3 class="demo-item__title">Basic block</h3>
-      <button type="button" @click="open = !open">Toggle block</button>
+      <UButton variant="secondary" @click="open = !open">Toggle block</UButton>
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">lg size and delay</h3>
@@ -26,7 +27,7 @@ const customOpen = ref(false);
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">Inline block</h3>
-      <button type="button" @click="inlineOpen = !inlineOpen">Toggle inline block</button>
+      <UButton variant="secondary" @click="inlineOpen = !inlineOpen">Toggle inline block</UButton>
       <div class="demo-inline">
         <p class="demo-inline__content">Local content area</p>
         <ULoadingBlock v-model:open="inlineOpen" inline text="Processing…" />
@@ -34,7 +35,7 @@ const customOpen = ref(false);
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">Custom indicator</h3>
-      <button type="button" @click="customOpen = !customOpen">Toggle custom loading</button>
+      <UButton variant="secondary" @click="customOpen = !customOpen">Toggle custom loading</UButton>
       <ULoadingBlock v-model:open="customOpen" label="Custom loading">
         <template #spinner>
           <span class="demo-spinner" aria-hidden="true">…</span>
@@ -50,14 +51,6 @@ const customOpen = ref(false);
   flex-wrap: wrap;
   align-items: center;
   gap: var(--uilo-space-3);
-}
-
-.demo-loading button {
-  padding: var(--uilo-space-2) var(--uilo-space-3);
-  cursor: pointer;
-  background: var(--uilo-color-bg-subtle);
-  border: 1px solid var(--uilo-color-border-default);
-  border-radius: var(--uilo-radius-md);
 }
 
 .demo-item {

@@ -169,7 +169,7 @@ onBeforeUnmount(clearTimers);
   position: fixed;
   top: 50%;
   left: 50%;
-  z-index: var(--uilo-z-feedback, 4000);
+  z-index: var(--uilo-z-feedback);
   display: inline-flex;
   flex-direction: column;
   gap: var(--uilo-space-2);

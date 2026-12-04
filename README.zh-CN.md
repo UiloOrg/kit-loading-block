@@ -27,6 +27,7 @@ import { ULoadingBlock } from '@uilo/kit-loading-block';
 
 ```vue
 <script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
 import { ref } from 'vue';
 
 import { ULoadingBlock } from '@uilo/kit-loading-block';
@@ -40,7 +41,7 @@ const customOpen = ref(false);
   <div class="demo-loading">
     <section class="demo-item">
       <h3 class="demo-item__title">基础加载块</h3>
-      <button type="button" @click="open = !open">切换加载块</button>
+      <UButton variant="secondary" @click="open = !open">切换加载块</UButton>
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">lg 尺寸与延迟</h3>
@@ -54,7 +55,7 @@ const customOpen = ref(false);
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">内联加载块</h3>
-      <button type="button" @click="inlineOpen = !inlineOpen">切换内联加载块</button>
+      <UButton variant="secondary" @click="inlineOpen = !inlineOpen">切换内联加载块</UButton>
       <div class="demo-inline">
         <p class="demo-inline__content">局部内容区域</p>
         <ULoadingBlock v-model:open="inlineOpen" inline text="处理中…" />
@@ -62,7 +63,7 @@ const customOpen = ref(false);
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">自定义指示</h3>
-      <button type="button" @click="customOpen = !customOpen">切换自定义加载</button>
+      <UButton variant="secondary" @click="customOpen = !customOpen">切换自定义加载</UButton>
       <ULoadingBlock v-model:open="customOpen" label="自定义加载">
         <template #spinner>
           <span class="demo-spinner" aria-hidden="true">…</span>
@@ -78,14 +79,6 @@ const customOpen = ref(false);
   flex-wrap: wrap;
   align-items: center;
   gap: var(--uilo-space-3);
-}
-
-.demo-loading button {
-  padding: var(--uilo-space-2) var(--uilo-space-3);
-  cursor: pointer;
-  background: var(--uilo-color-bg-subtle);
-  border: 1px solid var(--uilo-color-border-default);
-  border-radius: var(--uilo-radius-md);
 }
 
 .demo-item {
