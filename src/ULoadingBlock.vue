@@ -175,7 +175,7 @@ onBeforeUnmount(clearTimers);
   gap: var(--uilo-space-2);
   align-items: center;
   justify-content: center;
-  min-width: 96px;
+  min-width: var(--uilo-size-96);
   padding: var(--uilo-space-4);
   color: var(--uilo-color-text-inverse);
   font-family: var(--uilo-font-sans);

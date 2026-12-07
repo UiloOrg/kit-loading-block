@@ -71,7 +71,7 @@ const customOpen = ref(false);
 .demo-inline {
   position: relative;
   width: 100%;
-  min-height: 120px;
+  min-height: var(--uilo-size-120);
   padding: var(--uilo-space-3);
   background: var(--uilo-color-bg-subtle);
   border-radius: var(--uilo-radius-md);
