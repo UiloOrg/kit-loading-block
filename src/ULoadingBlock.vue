@@ -72,6 +72,7 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import '@uilo/kit-spinner/style.css';
 
 const rawProps = withDefaults(defineProps<Props>(), {
+  text: undefined,
   spinnerSize: 'md',
   delay: 0,
   minDuration: 0,

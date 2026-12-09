@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # ULoadingBlock 加载块
 
 [English](https://github.com/UiloOrg/kit-loading-block/blob/main/README.md) | 简体中文
@@ -99,7 +106,7 @@ const customOpen = ref(false);
 .demo-inline {
   position: relative;
   width: 100%;
-  min-height: 120px;
+  min-height: var(--uilo-size-120);
   padding: var(--uilo-space-3);
   background: var(--uilo-color-bg-subtle);
   border-radius: var(--uilo-radius-md);
