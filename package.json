@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-loading-block",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "居中加载块：不锁滚动、不自动消失，可配合异步动作使用",
   "type": "module",
   "main": "./dist/index.js",
@@ -43,8 +43,8 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.49.1",
-    "@uilo/cli-docs": "^0.3.4",
-    "@uilo/test-utils": "^0.1.1",
+    "@uilo/cli-docs": "^0.3.5",
+    "@uilo/test-utils": "^0.1.2",
     "@vitejs/plugin-vue": "^5.2.1",
     "@vitest/browser": "2.1.9",
     "@vitest/coverage-v8": "^2.1.8",
@@ -62,7 +62,7 @@
     "vitest": "^2.1.8",
     "vue": "3.5.13",
     "vue-tsc": "^2.2.0",
-    "@uilo/cli-publish": "^0.1.1",
+    "@uilo/cli-publish": "^0.1.2",
     "@uilo/config": "^0.2.0"
   },
   "simple-git-hooks": {
@@ -81,11 +81,11 @@
     "access": "restricted"
   },
   "dependencies": {
-    "@uilo/kit-config": "^0.1.3",
-    "@uilo/kit-overlay": "^0.1.2",
-    "@uilo/kit-spinner": "^0.2.1",
-    "@uilo/kit-style": "^0.1.1",
-    "@uilo/kit-tokens": "^0.1.3"
+    "@uilo/kit-config": "^0.1.4",
+    "@uilo/kit-overlay": "^0.1.3",
+    "@uilo/kit-spinner": "^0.2.2",
+    "@uilo/kit-style": "^0.1.2",
+    "@uilo/kit-tokens": "^0.1.4"
   },
   "uilo": {
     "name": "ULoadingBlock",
