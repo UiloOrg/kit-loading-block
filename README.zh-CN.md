@@ -16,7 +16,7 @@
 - 分类：反馈
 - 起始版本：0.1.1
 - 仓库：[UiloOrg/kit-loading-block](https://github.com/UiloOrg/kit-loading-block)
-- 文档：[uilo.dev/zh-CN/components/loading-block](https://uilo.dev/zh-CN/components/loading-block)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/loading-block](https://uiloorg.github.io/kit/zh-CN/components/loading-block)
 
 ## 安装
 

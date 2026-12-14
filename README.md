@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-loading-block/blob/main/
 
 Centered loading block that does not lock scrolling or auto-dismiss, pairing well with async actions.
 
-- Category：Feedback
-- Since：0.1.1
-- Repository：[UiloOrg/kit-loading-block](https://github.com/UiloOrg/kit-loading-block)
-- Documentation：[uilo.dev/components/loading-block](https://uilo.dev/components/loading-block)
+- Category: Feedback
+- Since: 0.1.1
+- Repository: [UiloOrg/kit-loading-block](https://github.com/UiloOrg/kit-loading-block)
+- Documentation: [uiloorg.github.io/kit/components/loading-block](https://uiloorg.github.io/kit/components/loading-block)
 
 ## Install
 
