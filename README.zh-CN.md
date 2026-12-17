@@ -105,6 +105,7 @@ const customOpen = ref(false);
 
 .demo-inline {
   position: relative;
+  box-sizing: border-box;
   width: 100%;
   min-height: var(--uilo-size-120);
   padding: var(--uilo-space-3);

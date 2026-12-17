@@ -32,8 +32,8 @@ describe('ULoadingBlock', () => {
       attachTo: document.body,
     });
     const spinner = document.querySelector('.u-spinner') as HTMLElement;
-    expect(spinner.style.width).toBe('30px');
-    expect(spinner.style.height).toBe('30px');
+    expect(spinner.style.width).toBe('calc(30 * var(--uilo-unit))');
+    expect(spinner.style.height).toBe('calc(30 * var(--uilo-unit))');
   });
 
   it('支持延迟显示与最短展示时长', async () => {

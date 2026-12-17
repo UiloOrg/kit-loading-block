@@ -2,4 +2,11 @@ import { createApp, h } from 'vue';
 
 import BasicDemo from '../../examples/BasicDemo.vue';
 
+import CoverageDemo from './CoverageDemo.vue';
+
 createApp({ render: () => h(BasicDemo) }).mount('#app');
+
+const coverage = document.createElement('div');
+coverage.id = 'coverage';
+document.body.appendChild(coverage);
+createApp(CoverageDemo).mount(coverage);

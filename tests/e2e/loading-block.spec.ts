@@ -35,3 +35,39 @@ test('loading-block：按钮切换加载块', async ({ page }, testInfo) => {
   await expect(custom.locator('.has-custom-spinner')).toHaveCount(1);
   expect(errors).toEqual([]);
 });
+
+test('loading-block：延迟显示、最短展示与背景样式', async ({ page }, testInfo) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/');
+  await expect(page.locator('#app > *')).not.toHaveCount(0);
+
+  const coverage = page.locator('#coverage');
+  const closedCount = coverage.locator('#loading-closed-count');
+  await expect(closedCount).toHaveText('1');
+  await coverage.locator('#loading-delayed-open').click();
+  const delayedBlock = coverage.locator('.u-loading-block', { hasText: '延迟覆盖块' });
+  await expect(delayedBlock).toBeVisible({ timeout: 2_000 });
+  await captureStep(page, testInfo, '03-delayed-visible', { selector: '#coverage' });
+  await coverage.locator('#loading-delayed-close').click();
+  await expect(delayedBlock).toHaveCount(0, { timeout: 2_000 });
+  await expect(closedCount).toHaveText('2');
+
+  await coverage.locator('#loading-delayed-open').click();
+  await expect(delayedBlock).toBeVisible({ timeout: 2_000 });
+  const shownAt = Date.now();
+  await expect
+    .poll(() => Date.now() - shownAt, { timeout: 2_000, intervals: [50] })
+    .toBeGreaterThan(450);
+  await coverage.locator('#loading-delayed-close').click();
+  await expect(delayedBlock).toHaveCount(0);
+  await expect(closedCount).toHaveText('3');
+
+  await coverage.locator('#loading-bg-toggle').click();
+  const backgroundBlock = coverage.locator('.u-loading-block', { hasText: '背景覆盖块' });
+  await expect(backgroundBlock).toBeVisible();
+  await expect(backgroundBlock).toHaveCSS('background-color', 'rgba(10, 20, 30, 0.8)');
+  await captureStep(page, testInfo, '04-background', { selector: '#coverage' });
+
+  expect(errors).toEqual([]);
+});
