@@ -87,15 +87,5 @@
     "@uilo/kit-spinner": "^0.2.2",
     "@uilo/kit-style": "^0.1.2",
     "@uilo/kit-tokens": "^0.1.4"
-  },
-  "uilo": {
-    "name": "ULoadingBlock",
-    "since": "0.1.1",
-    "readmeBanner": {
-      "light": "./assets/uilo-kit-lockup.svg",
-      "dark": "./assets/uilo-kit-lockup-dark.svg",
-      "alt": "Uilo Kit",
-      "width": 168
-    }
   }
 }
