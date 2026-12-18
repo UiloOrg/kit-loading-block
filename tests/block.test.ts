@@ -2,8 +2,7 @@ import { mount, type VueWrapper } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { h } from 'vue';
 
-import ULoadingBlock from '../src/ULoadingBlock.vue';
-import { showLoadingBlock } from '../src/loading';
+import { ULoadingBlock, showLoadingBlock } from '../src';
 
 let wrapper: VueWrapper | null = null;
 
@@ -24,6 +23,28 @@ describe('ULoadingBlock', () => {
     expect(document.querySelector('.u-loading-block')?.textContent).toContain('处理中');
     expect(document.querySelector('.u-loading-block .u-spinner')).not.toBeNull();
     expect(document.body.style.overflow).not.toBe('hidden');
+  });
+
+  it('延迟显示期间关闭时直接发出 closed', async () => {
+    wrapper = mount(ULoadingBlock, {
+      props: { open: true, delay: 100 },
+      attachTo: document.body,
+    });
+    expect(document.querySelector('.u-loading-block')).toBeNull();
+    await wrapper.setProps({ open: false });
+    expect(document.querySelector('.u-loading-block')).toBeNull();
+    expect(wrapper.emitted('closed')).toHaveLength(1);
+  });
+
+  it('关闭时无最短展示时长立即离场', async () => {
+    wrapper = mount(ULoadingBlock, {
+      props: { open: true },
+      attachTo: document.body,
+    });
+    expect(document.querySelector('.u-loading-block')).not.toBeNull();
+    await wrapper.setProps({ open: false });
+    expect(document.querySelector('.u-loading-block')).toBeNull();
+    expect(wrapper.emitted('closed')).toHaveLength(1);
   });
 
   it('spinnerSize 映射到 USpinner 像素尺寸', () => {
@@ -84,6 +105,7 @@ describe('命令式加载块', () => {
     await vi.waitFor(() => {
       expect(document.querySelector('.u-loading-block__text')?.textContent).toBe('命令式块');
     });
+    expect(handle.root).not.toBeNull();
     handle.destroy();
     await vi.waitFor(() => {
       expect(document.querySelector('.u-loading-block')).toBeNull();
