@@ -12,7 +12,6 @@
 页面居中加载块：固定居中、不锁滚动、不自动消失，可配合异步动作使用。
 
 - 分类：反馈
-- 起始版本：0.1.1
 - 仓库：[UiloOrg/kit-loading-block](https://github.com/UiloOrg/kit-loading-block)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/loading-block](https://uiloorg.github.io/kit/zh-CN/components/loading-block)
 
