@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-loading-block",
   "version": "1.0.0",
-  "description": "居中加载块：不锁滚动、不自动消失，可配合异步动作使用",
+  "description": "Centered loading block that does not lock scrolling or dismiss automatically; works with async actions",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
