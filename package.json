@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-loading-block",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Centered loading block that does not lock scrolling or dismiss automatically; works with async actions",
   "type": "module",
   "main": "./dist/index.js",
