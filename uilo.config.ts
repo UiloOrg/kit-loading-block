@@ -11,6 +11,7 @@ export default defineUiloConfig({
       siteId: 'kit',
       sitePath: 'components/loading-block',
       category: { 'zh-CN': '反馈', 'en-US': 'Feedback' },
+      since: '1.0.1',
       readmeBanner: {
         light: '/brand/uilo-kit-lockup.svg',
         dark: '/brand/uilo-kit-lockup-dark.svg',
